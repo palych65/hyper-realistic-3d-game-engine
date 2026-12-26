@@ -1,0 +1,24 @@
+{
+  "url": "http://localhost:5230/",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "out": "films",
+  "shots": [
+    {
+      "name": "round-the-craft",
+      "run": "game.play(); document.getElementById('display').hidden = true; game.engine.daylight.hour = 18.6; game.engine.daylight.speed = 0; game.driving.place(40, 110, -60); game.input.set('throttle', 0.6); game.rig.mode = 'orbit'; game.rig.orbit.distance = 9; 0",
+      "each": "(t) => { game.rig.orbit.turn = 60 + 40 * t; game.rig.orbit.height = 6 + 6 * t; }",
+      "settle": 2,
+      "seconds": 2
+    },
+    {
+      "name": "from-the-helm",
+      "run": "game.play(); game.engine.daylight.hour = 19; game.input.set('throttle', 0.7); game.rig.mode = 'cockpit'; 0",
+      "each": "(t, seconds) => game.input.set('steer', Math.sin(seconds) * 0.4)",
+      "settle": 1.5,
+      "seconds": 1,
+      "display": true
+    }
+  ]
+}

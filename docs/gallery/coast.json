@@ -1,0 +1,33 @@
+{
+  "url": "http://localhost:5230/examples/coast.html",
+  "width": 1600,
+  "height": 900,
+  "out": "docs/images",
+  "steps": [
+    {
+      "run": "game.engine.quality.scale = 1; game.page.hidden = true; game.rig.handheld = 0; window.stand = (x, y, z, turn, up, view = 40) => { game.rig.mode = 'free'; game.rig.free.place.set(x, y, z); Object.assign(game.rig.free, { turn, up }); game.rig.view.free = view; game.engine.cut(); }; Object.assign(game.rig.orbit, { turn: -66, height: 6, distance: 24 }); 0",
+      "seconds": 1.8,
+      "shot": "coast-day.jpg"
+    },
+    {
+      "run": "stand(22, 2.8, 18, 76, 6); 0",
+      "seconds": 1,
+      "shot": "lighthouse-day.jpg"
+    },
+    {
+      "run": "game.engine.daylight.setSun(248, 2.6); stand(-16, 1.9, -6, 226, 4, 46); 0",
+      "seconds": 1.6,
+      "shot": "coast-sunset.jpg"
+    },
+    {
+      "run": "game.engine.daylight.setSun(262, -7.5); stand(34, 2.6, 34, 88, 7); 0",
+      "seconds": 2.1,
+      "shot": "lighthouse-night.jpg"
+    },
+    {
+      "run": "game.engine.daylight.setSun(262, -25); stand(-10, 2.4, 2, 196, 6, 52); 0",
+      "seconds": 1.2,
+      "shot": "moonlight-water.jpg"
+    }
+  ]
+}

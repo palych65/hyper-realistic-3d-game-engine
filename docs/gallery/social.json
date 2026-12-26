@@ -1,0 +1,13 @@
+{
+  "url": "http://localhost:5230/",
+  "width": 1280,
+  "height": 640,
+  "out": "docs/images",
+  "steps": [
+    {
+      "run": "game.engine.quality.scale = 1; game.play(); document.getElementById('display').hidden = true; game.rig.handheld = 0; game.engine.daylight.speed = 0; window.at = (x, z, turn, throttle = 0) => { game.driving.place(x, z, turn); game.input.set('throttle', throttle); }; window.orbit = (turn, height, distance, view = 34) => { game.rig.mode = 'orbit'; Object.assign(game.rig.orbit, { turn, height, distance }); game.rig.view.orbit = view; game.engine.cut(); }; window.light = (n) => game.lanterns.forEach((l, i) => Object.assign(l, { lit: i < n, glow: i < n ? 1 : 0 })); game.engine.daylight.hour = 18.95; light(9); at(28, 98, 64, 0.35); orbit(80, 6, 9.4, 38); game.rig.orbit.look.set(0, 0.35, 0.9); const box = document.createElement('div'); box.innerHTML = '<b>Hyper-Realistic 3D Game Engine</b><span>Works in the browser. WebGPU, TypeScript, starter game. Written by Claude Opus 5.6.</span>'; box.style.cssText = 'position:fixed;left:56px;bottom:44px;display:grid;gap:8px;text-shadow:0 2px 18px rgb(0 0 0/70%);font-size:23px'; box.firstChild.style.cssText = 'font-size:54px;line-height:1.05;letter-spacing:-.01em'; document.body.append(box); 0",
+      "seconds": 2.2,
+      "shot": "social-preview.jpg"
+    }
+  ]
+}

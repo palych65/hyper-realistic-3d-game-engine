@@ -1,0 +1,56 @@
+{
+  "url": "http://localhost:5230/",
+  "width": 1600,
+  "height": 900,
+  "out": "docs/images",
+  "steps": [
+    {
+      "run": "game.engine.quality.scale = 1; game.play(); document.getElementById('display').hidden = true; game.rig.handheld = 0; game.engine.daylight.speed = 0; window.at = (x, z, turn, throttle = 0) => { game.driving.place(x, z, turn); game.input.set('throttle', throttle); }; window.orbit = (turn, height, distance, view = 34) => { game.rig.mode = 'orbit'; Object.assign(game.rig.orbit, { turn, height, distance }); game.rig.view.orbit = view; game.engine.cut(); }; window.light = (n) => game.lanterns.forEach((l, i) => Object.assign(l, { lit: i < n, glow: i < n ? 1 : 0 })); 0"
+    },
+    {
+      "run": "game.engine.daylight.hour = 18.95; light(9); at(28, 98, 64, 0.35); orbit(76, 4.5, 9.5, 38); 0",
+      "seconds": 2.2,
+      "shot": "hero.jpg"
+    },
+    {
+      "run": "game.engine.daylight.hour = 18.75; light(0); at(40, 110, -60, 0.8); orbit(62, 5, 11); 0",
+      "seconds": 2.4,
+      "shot": "sunset-water-reflections.jpg"
+    },
+    {
+      "run": "game.engine.daylight.hour = 16; at(30, 30, -35, 0.7); game.rig.mode = 'cockpit'; 0",
+      "seconds": 2.2,
+      "shot": "helm-view-day.jpg"
+    },
+    {
+      "run": "game.engine.daylight.hour = 19.3; light(9); at(20, 92, 20, 0.25); game.rig.mode = 'cockpit'; 0",
+      "seconds": 1.8,
+      "shot": "helm-view-dusk.jpg"
+    },
+    {
+      "run": "game.engine.daylight.hour = 21.6; at(33, 96, 0); 0",
+      "seconds": 1.8,
+      "shot": "helm-view-night.jpg"
+    },
+    {
+      "run": "game.engine.daylight.hour = 19.45; at(60, 40, 200); game.rig.mode = 'free'; game.rig.free.place.set(34.4, 0.75, 74.3); game.rig.free.turn = -46; game.rig.free.up = 1; game.engine.cut(); 0",
+      "seconds": 1.8,
+      "shot": "lantern-dusk.jpg"
+    },
+    {
+      "run": "game.engine.daylight.hour = 16.6; light(0); at(8, 100, 0); game.rig.orbit.look.set(-0.2, 0.92, -0.5); orbit(24, 38, 1.0, 44); 0",
+      "seconds": 1.6,
+      "shot": "close-up-cockpit.jpg"
+    },
+    {
+      "run": "game.rig.orbit.look.set(0.5, 0.9, -1.75); orbit(152, 24, 1.5, 34); 0",
+      "seconds": 1.2,
+      "shot": "close-up-foredeck.jpg"
+    },
+    {
+      "run": "game.engine.daylight.hour = 14; game.engine.weather.set('rain'); game.engine.wetness = 1; game.rig.orbit.look.set(0.3, 0.9, -1.7); orbit(158, 17, 2.0, 36); 0",
+      "seconds": 2.5,
+      "shot": "rain-wet-deck.jpg"
+    }
+  ]
+}

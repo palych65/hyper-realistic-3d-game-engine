@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lantern Run: starter game of the Hyper-Realistic 3D Game Engine</title>
+    <meta
+      name="description"
+      content="A small playable starter for a hyper-realistic 3D game engine that works in the browser. WebGPU, TypeScript, real-time water, sky, reflections and physically based materials."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/game/style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="The game"></canvas>
+
+    <div id="display" hidden>
+      <div class="corner top left">
+        <div class="big"><span id="found">0</span><small id="total">/ 9 lanterns</small></div>
+        <div class="line"><span id="time">0:00</span><span id="best"></span></div>
+      </div>
+      <nav class="corner top right" aria-label="Game menu">
+        <button id="camera" type="button">Camera: chase</button>
+        <button id="lights" type="button" aria-pressed="false">Lights</button>
+        <button id="settings" type="button" aria-expanded="false" aria-controls="panel">Scene</button>
+        <button id="sound" type="button" aria-pressed="true">Sound</button>
+      </nav>
+      <div class="corner bottom left">
+        <div class="big"><span id="speed">0</span><small>km/h</small></div>
+      </div>
+      <div id="arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3l6 15-6-3.6L6 18z" /></svg><span id="distance"></span>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="touch">
+        <button data-axis="steer" data-value="-1" type="button" aria-label="Left">◀</button>
+        <button data-axis="steer" data-value="1" type="button" aria-label="Right">▶</button>
+        <span></span>
+        <button data-axis="throttle" data-value="-1" type="button" aria-label="Slower">▼</button>
+        <button data-axis="throttle" data-value="1" type="button" aria-label="Faster">▲</button>
+      </div>
+      <form id="panel" hidden>
+        <label
+          >Time of day <output id="hourText"></output
+          ><input id="hour" type="range" min="4" max="24" step="0.05"
+        /></label>
+        <label class="row"><input id="clock" type="checkbox" checked /> The sun moves</label>
+        <label
+          >Weather
+          <select id="weather"></select
+        ></label>
+        <label
+          >Picture size
+          <select id="scale"></select
+        ></label>
+        <label class="row"><input id="blur" type="checkbox" checked /> Motion blur</label>
+        <p id="numbers"></p>
+      </form>
+    </div>
+
+    <section id="intro">
+      <h1>Lantern Run</h1>
+      <p>Light all nine lanterns in the lagoon before it is dark.</p>
+      <ul>
+        <li><kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> faster, slower</li>
+        <li><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> steer</li>
+        <li><kbd>Space</kbd> brake, <kbd>C</kbd> camera, <kbd>L</kbd> lights, <kbd>R</kbd> start again</li>
+        <li>Drag to look round. Game controllers and touch work too.</li>
+      </ul>
+      <button id="start" type="button" disabled>Loading…</button>
+      <p class="more">
+        <a href="./examples/materials.html">Materials</a> <a href="./examples/coast.html">Coast</a>
+        <a href="./examples/yard.html">Yard</a>
+      </p>
+    </section>
+
+    <script type="module" src="./src/game/main.ts"></script>
+  </body>
+</html>
