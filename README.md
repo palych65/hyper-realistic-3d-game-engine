@@ -2,7 +2,11 @@
 
 **A hyper-realistic 3D game engine that works in the browser, written by Claude Opus 5.6 in Claude Code.** It draws photorealistic materials, water, sky and light in real time with WebGPU and TypeScript, and comes with a small playable game as a template for your own 3D builds.
 
-![A white hovercraft on a lagoon at sunset, with the low sun reflected in the waves, drawn in real time in the browser](docs/images/hero.jpg)
+**[Play the demo in your browser](https://palych65.github.io/hyper-realistic-3d-game-engine/)** · [Materials](https://palych65.github.io/hyper-realistic-3d-game-engine/examples/materials.html) · [Coast](https://palych65.github.io/hyper-realistic-3d-game-engine/examples/coast.html) · [Yard](https://palych65.github.io/hyper-realistic-3d-game-engine/examples/yard.html)
+
+[![A white hovercraft on a lagoon at sunset, with the low sun reflected in the waves, drawn in real time in the browser](docs/images/hero.jpg)](https://palych65.github.io/hyper-realistic-3d-game-engine/)
+
+The demo needs a browser with WebGPU, such as a current Chrome or Edge on a computer, and loads about 3.5 MB.
 
 It is built on [RallyBench](https://github.com/matthewthedude/rallybench) by [@matthewabides](https://x.com/matthewabides): the film look, the graphics core and the first version of the smoothing and motion blur come from there. See [Credits](#credits).
 
