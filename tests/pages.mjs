@@ -1,16 +1,20 @@
 // Opens every page in Chrome and looks for errors, plays the game to its end and checks that the pictures are not empty.
 //   node tests/pages.mjs            starts its own server for the files in this folder
 //   node tests/pages.mjs --built    checks dist/ after npm run build
+//   node tests/pages.mjs https://example.com/game/    checks pages that are online
 import { createServer, preview } from 'vite';
 import { openBrowser, openGame } from '../tools/browser.mjs';
 
 const PORT = 5231;
 const built = process.argv.includes('--built');
-const server = built
-  ? await preview({ preview: { port: PORT }, logLevel: 'error' })
-  : await createServer({ server: { port: PORT }, logLevel: 'error' });
-if (!built) await server.listen();
-const address = server.resolvedUrls.local[0];
+const online = process.argv.find((word) => /^https?:/.test(word));
+const server = online
+  ? null
+  : built
+    ? await preview({ preview: { port: PORT }, logLevel: 'error' })
+    : await createServer({ server: { port: PORT }, logLevel: 'error' });
+if (server && !built) await server.listen();
+const address = online ?? server.resolvedUrls.local[0];
 
 let faults = 0;
 const check = (name, ok, more = '') => {
@@ -96,6 +100,6 @@ try {
   }
 } finally {
   await browser.close();
-  await server.close?.();
+  await server?.close?.();
 }
 process.exit(faults ? 1 : 0);

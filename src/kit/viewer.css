@@ -47,7 +47,11 @@ main p {
 }
 main nav {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+main .credit {
+  font-size: 12px;
 }
 main a {
   color: #ffb765;

@@ -240,8 +240,14 @@ kbd {
 #intro .more {
   margin: 14px 0 0;
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 6px 18px;
   font-size: 14px;
+}
+#intro .credit {
+  margin: 12px 0 0;
+  font-size: 12px;
+  opacity: 0.8;
 }
 a {
   color: inherit;

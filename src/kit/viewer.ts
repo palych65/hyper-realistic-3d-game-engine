@@ -30,7 +30,8 @@ export async function openViewer(o: ViewerOptions): Promise<void> {
   page.innerHTML = `<h1></h1><p></p><nav><a href="../index.html">Starter game</a> <a href="./materials.html">Materials</a> <a href="./coast.html">Coast</a> <a href="./yard.html">Yard</a></nav>
     <label>Height of the sun <input name="sun" type="range" min="-20" max="70" step="0.5"></label>
     <label>Direction of the sun <input name="turn" type="range" min="0" max="360" step="1"></label>
-    <label>Weather <select name="weather"></select></label>`;
+    <label>Weather <select name="weather"></select></label>
+    <p class="credit"><a href="https://github.com/palych65/hyper-realistic-3d-game-engine">Source code</a>. Film look from <a href="https://github.com/matthewthedude/rallybench">RallyBench</a> by @matthewabides, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../licences.txt">All licences</a></p>`;
   page.querySelector('h1')!.textContent = o.title;
   page.querySelector('p')!.textContent = o.text;
   document.body.append(page);

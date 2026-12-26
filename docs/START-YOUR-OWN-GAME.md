@@ -116,4 +116,6 @@ Colour, normal, roughness, metalness, emissive and alpha textures are used. Skin
 
 `dist/` is a folder of plain files. Any web server can hand it out over https, also from a subfolder. WebGPU does not work from `file://` or plain http, except on localhost.
 
+To publish with GitHub Pages, open Settings, Pages in your repository, set the source to **GitHub Actions**, and start the workflow "Publish the demo" under Actions. The file is `.github/workflows/pages.yml`.
+
 `dist/licences.txt` has to stay with your build. See [CREDITS.md](../CREDITS.md) for what to mention.

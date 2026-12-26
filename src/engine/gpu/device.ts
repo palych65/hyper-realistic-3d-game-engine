@@ -13,7 +13,8 @@ export interface Gpu {
 }
 
 export async function initGpu(onLost: (reason: string) => void): Promise<Gpu> {
-  if (!('gpu' in navigator)) throw new Unsupported('This browser has no WebGPU.');
+  if (!('gpu' in navigator))
+    throw new Unsupported('This browser has no WebGPU. A current Chrome or Edge on a computer has it.');
   const adapter =
     (await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' })) ??
     (await navigator.gpu.requestAdapter());
